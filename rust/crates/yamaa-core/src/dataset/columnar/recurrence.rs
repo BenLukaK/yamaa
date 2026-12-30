@@ -254,6 +254,25 @@ mod tests {
     }
 
     #[test]
+    fn a_feedback_step_identifies_its_ordering_window_expression() {
+        use crate::dataset::resolved::{ColumnId, ExprKind, WindowFunction};
+        let plan = plan();
+        let leader = ColumnId::try_from(2usize).unwrap();
+        let expr = plan.recurrence_window(leader).unwrap();
+        let ExprKind::Window(window) = plan.expr(expr).kind else {
+            panic!("expected the backward read's window");
+        };
+        assert_eq!(
+            plan.window(window).function,
+            WindowFunction::RowValue { offset: -1 }
+        );
+        assert_eq!(
+            plan.recurrence_window(ColumnId::try_from(3usize).unwrap()),
+            None
+        );
+    }
+
+    #[test]
     fn a_feedback_step_is_global_even_when_a_partition_keeps_all_its_keys() {
         let plan = plan();
         assert_eq!(

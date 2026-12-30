@@ -984,6 +984,14 @@ impl ResolvedPlan {
             .flat_map(|group| group.columns.iter().copied())
             .chain(group.is_none().then_some(column))
     }
+    /// The window expression that orders a scheduled [`Step::Column`] recurrence.
+    ///
+    /// Pass the column ID carried by the step, as for [`Self::step_columns`].
+    /// A single column can read its own history. Ordinary steps, including
+    /// lags of independent columns, return `None`.
+    pub fn recurrence_window(&self, column: ColumnId) -> Option<ExprId> {
+        self.recurrence(column).map(|group| group.window)
+    }
     pub(crate) fn step_bindings(&self, column: ColumnId) -> impl Iterator<Item = BindingId> + '_ {
         self.step_columns(column)
             .flat_map(|column| self.column_bindings(column))

@@ -36,6 +36,14 @@ pub enum Error {
     Diagnostic(Diagnostic),
 }
 impl StringExtract {
+    pub fn pattern(&self) -> &str {
+        &self.pattern
+    }
+
+    pub fn group(&self) -> usize {
+        self.group
+    }
+
     /// Retain invalid pattern/group facts for precedence.
     pub fn new(
         source: String,

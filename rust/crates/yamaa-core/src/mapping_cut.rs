@@ -128,6 +128,15 @@ fn key_order(case_sensitive: bool, left: &str, right: &str) -> Ordering {
     }
 }
 impl Mapping {
+    /// Typed entries in declaration order, independent of the search index.
+    pub fn entries(&self) -> &[(String, Value)] {
+        &self.entries
+    }
+
+    pub fn case_sensitive(&self) -> bool {
+        self.case_sensitive
+    }
+
     pub fn new(
         source: String,
         path: String,
@@ -211,6 +220,19 @@ impl Mapping {
     }
 }
 impl Cut {
+    pub fn breaks(&self) -> &[f64] {
+        &self.breaks
+    }
+
+    pub fn labels(&self) -> &[String] {
+        &self.labels
+    }
+
+    /// Whether each breakpoint belongs to the interval on its left.
+    pub fn right(&self) -> bool {
+        self.right
+    }
+
     pub fn new(
         source: String,
         path: String,

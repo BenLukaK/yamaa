@@ -41,7 +41,7 @@ pub struct StringSubstr {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Begin {
+pub enum Begin {
     Start(Option<usize>),
     Piece(Option<usize>),
 }
@@ -61,6 +61,16 @@ pub struct StringLength {
 }
 
 impl StringSubstr {
+    /// One-based start or piece number. None inside either variant means oversized.
+    pub fn begin(&self) -> Begin {
+        self.begin
+    }
+
+    /// None means the remaining text, including an oversized length.
+    pub fn length(&self) -> Option<usize> {
+        self.length
+    }
+
     /// Which fields are declared is judged before their values, and a `start`
     /// or `piece` below one is refused before a `length` below one.
     pub fn new(

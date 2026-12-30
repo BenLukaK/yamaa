@@ -20,6 +20,13 @@ pub enum Case {
 pub struct Delimiters(u128);
 
 impl Delimiters {
+    /// Effective delimiters in ASCII order, including any default set.
+    pub fn iter(self) -> impl Iterator<Item = char> {
+        (0..=127u8)
+            .map(char::from)
+            .filter(move |&c| self.contains(c))
+    }
+
     pub const PROPCASE: Self =
         Self(bit(b' ') | bit(b'/') | bit(b'-') | bit(b'(') | bit(b'.') | bit(b'\t'));
 
@@ -78,6 +85,10 @@ pub struct StringCase {
     missing: Option<Value>,
 }
 impl StringCase {
+    pub fn mode(&self) -> Case {
+        self.mode
+    }
+
     pub fn new(source: String, path: String, mode: Case, missing: Option<Value>) -> Option<Self> {
         if source.is_empty() || path.is_empty() {
             return None;

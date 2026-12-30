@@ -36,6 +36,11 @@ enum Text<'a> {
 }
 
 impl StringPad {
+    /// None when the declared width exceeds the platform range.
+    pub fn width(&self) -> Option<usize> {
+        self.width
+    }
+
     /// A positive width beyond usize stays valid; present output refuses it
     /// as text longer than `Limits::TEXT_BYTES`.
     pub fn new(source: &str, path: &str, width: &str) -> Result<Self, DeclarationError> {

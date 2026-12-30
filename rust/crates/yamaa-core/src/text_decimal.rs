@@ -74,6 +74,16 @@ pub(crate) fn negative_decimals(
 }
 
 impl StringDecimal {
+    /// None when the declared precision exceeds the platform range.
+    pub fn decimals(&self) -> Option<usize> {
+        self.decimals
+    }
+
+    /// Absent padding is distinct from a declared but oversized width.
+    pub fn pad(&self) -> Option<&StringPad> {
+        self.pad.as_ref()
+    }
+
     pub fn new(
         source: String,
         path: String,

@@ -15,6 +15,7 @@ mod execution_declarative_text_replace;
 mod execution_row_intermediate_context;
 mod execution_scalar_language;
 mod numeric_aggregate_parser;
+mod operation_accessors;
 mod portable_math_golden;
 mod ports;
 mod preparation_dictionary_preparation;

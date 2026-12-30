@@ -235,6 +235,25 @@ mod tests {
     }
 
     #[test]
+    fn a_feedback_step_reports_all_columns_in_evaluation_order() {
+        use crate::dataset::resolved::Step;
+        let plan = plan();
+        let groups: Vec<_> = plan
+            .schedule()
+            .iter()
+            .filter_map(|info| match info.step {
+                Step::Column(id) => Some(
+                    plan.step_columns(id)
+                        .map(|member| plan.column(member).name.as_ref())
+                        .collect::<Vec<_>>(),
+                ),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(groups, [["P", "STATE"]]);
+    }
+
+    #[test]
     fn a_feedback_step_is_global_even_when_a_partition_keeps_all_its_keys() {
         let plan = plan();
         assert_eq!(

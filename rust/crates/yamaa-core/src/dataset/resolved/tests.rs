@@ -124,6 +124,7 @@ fn a_record_template_resolves_cells_phases_and_the_schedule() {
     let (id, value, number) = (ColumnId(0), ColumnId(1), ColumnId(2));
     assert_eq!(resolved.column(id).phase, ColumnPhase::RowOnly);
     assert_eq!(resolved.column(number).phase, ColumnPhase::ColumnOnly);
+    assert_eq!(resolved.step_columns(number).collect::<Vec<_>>(), [number]);
     let rows: Vec<_> = resolved.row_bindings(template).collect();
     assert_eq!(rows, [BindingId(0), BindingId(1)]);
     assert_eq!(resolved.cell(template, value), Some(BindingId(1)));

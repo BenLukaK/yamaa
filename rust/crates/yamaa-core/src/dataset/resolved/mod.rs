@@ -972,7 +972,12 @@ impl ResolvedPlan {
             .iter()
             .find(|group| group.columns.first() == Some(&column))
     }
-    pub(crate) fn step_columns(&self, column: ColumnId) -> impl Iterator<Item = ColumnId> + '_ {
+    /// Columns completed by a scheduled [`Step::Column`], in evaluation order.
+    ///
+    /// Pass the column ID carried by the step. For a recurrence this is the
+    /// first member and the iterator yields the whole group. An ordinary
+    /// step yields only its own column ID.
+    pub fn step_columns(&self, column: ColumnId) -> impl Iterator<Item = ColumnId> + '_ {
         let group = self.recurrence(column);
         group
             .into_iter()

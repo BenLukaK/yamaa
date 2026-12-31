@@ -77,6 +77,11 @@ impl Eq for Pattern {}
 const NEST_LIMIT: u32 = Limits::SEMANTIC_DEPTH as u32 + 2;
 
 impl Pattern {
+    /// Original portable pattern before lowering into the search engine.
+    pub fn source(&self) -> &str {
+        &self.source
+    }
+
     pub fn compile(source: &str) -> Result<Self, CompileError> {
         let lowered = parser::lower(source)?;
         debug_assert!(lowered.nesting <= Limits::SEMANTIC_DEPTH);

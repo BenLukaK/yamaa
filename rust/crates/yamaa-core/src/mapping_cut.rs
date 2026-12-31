@@ -325,6 +325,16 @@ impl Cut {
     }
 }
 impl Decode {
+    /// Type of the coded input.
+    pub fn kind(&self) -> ColumnType {
+        self.kind
+    }
+
+    /// Typed codes and their decoded text in declaration order.
+    pub fn items(&self) -> &[(Value, String)] {
+        &self.items
+    }
+
     pub fn new(
         source: String,
         path: String,
@@ -515,6 +525,9 @@ mod tests {
             None,
             Some(Value::Str("other".into())),
         );
+        assert_eq!(decode.kind(), ColumnType::Float);
+        assert_eq!(decode.items().len(), 203);
+        assert_eq!(decode.items()[0], (Value::float(199.0), "item 0".into()));
         let other = Value::Str("other".into());
         let cases = [
             (1.0, SelectedValue::Label("item 198"), None),

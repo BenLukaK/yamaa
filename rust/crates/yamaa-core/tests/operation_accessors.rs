@@ -72,3 +72,11 @@ fn text_settings_retain_mode_capture_position_and_width() {
         assert_eq!(decimal.pad().map(|pad| pad.width()), expected);
     }
 }
+
+#[test]
+fn verification_pattern_preserves_the_original_spelling() {
+    let source = r"^([MFU])\d$";
+    let pattern = yamaa_core::portable_regex::Pattern::compile(source).unwrap();
+    assert_eq!(pattern.source(), source);
+    assert_eq!(pattern.group_count(), 1);
+}
